@@ -5,10 +5,10 @@
 }:
 let
   inherit (pkgs) lib;
-  pinned = (lib.importJSON ../package-lock.json).packages."node_modules/karabiner.ts";
+  version = "1.38.0";
   oracle = pkgs.fetchurl {
-    url = pinned.resolved;
-    hash = pinned.integrity;
+    url = "https://registry.npmjs.org/karabiner.ts/-/karabiner.ts-${version}.tgz";
+    hash = "sha512-ZF9fXZWoHuTbwasBj6LDUy4TP447x+onlWrjp5AMYMdJFXac+u832ut1tlhSDrpoy6n4sQzoOaS+3aytByzPRg==";
   };
   patch = pkgs.writeText "karabiner-test-profile.json" (builtins.toJSON (import ./native.nix k));
 in
@@ -21,9 +21,8 @@ in
         passAsFile = [ "cases" ];
       }
       ''
-        mkdir -p node_modules/karabiner.ts
-        tar -xzf ${oracle} --strip-components=1 -C node_modules/karabiner.ts
-        NODE_PATH="$PWD/node_modules" KARABINER_RESULTS="$casesPath" node ${src}/tests/parity.cjs
+        tar -xzf ${oracle}
+        node ${src}/tests/parity.cjs "$PWD/package" "$casesPath" ${version}
         touch "$out"
       '';
   profiles =
