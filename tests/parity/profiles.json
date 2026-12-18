@@ -1,0 +1,41 @@
+{
+  "global": {
+    "show_in_menu_bar": true
+  },
+  "profiles": [
+    {
+      "name": "first",
+      "selected": true,
+      "devices": [
+        {
+          "identifiers": {
+            "vendor_id": 42
+          }
+        }
+      ],
+      "complex_modifications": {
+        "rules": [
+          {
+            "description": "old",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "c"
+                },
+                "to": [
+                  {
+                    "key_code": "v"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "second"
+    }
+  ]
+}

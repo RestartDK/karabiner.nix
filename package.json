@@ -1,0 +1,10 @@
+{
+  "name": "karabiner-nix-tests",
+  "private": true,
+  "scripts": {
+    "test": "node tests/parity.cjs"
+  },
+  "devDependencies": {
+    "karabiner.ts": "1.38.0"
+  }
+}
